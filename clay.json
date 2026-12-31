@@ -1,0 +1,5 @@
+{
+  "title": "Pirate Ocean",
+  "entry": "main.ts",
+  "bake": ["models/galleon.ts", "models/isle.ts"]
+}

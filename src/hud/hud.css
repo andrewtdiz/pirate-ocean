@@ -1,0 +1,50 @@
+/* The display of the game. 1rem is 10 pixels of a picture 1080 high, whatever its real size: all of it is sized from the picture's height. */
+html { font-size: calc(100vh / 108); }
+.hud { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; overflow: hidden; pointer-events: none; color: #f6efdd; font-family: Merriweather, Georgia, serif; }
+.hud div, .hud svg { position: absolute; }
+.hud .ink { text-shadow: 0 0 0.3rem rgba(6, 16, 24, 0.9), 0 0.1rem 0.8rem rgba(6, 16, 24, 0.6); }
+
+/*
+ * The ground under each of the three parts: dark, seen through, without any edge (that of the compass comes down from above). It keeps ivory lines readable over white clouds and white foam. All three have the same colour, the one under the speed is fainter.
+ */
+.dusk { background-image: radial-gradient(closest-side, rgba(6, 16, 24, 0.54) 0%, rgba(6, 16, 24, 0.53) 40%, rgba(6, 16, 24, 0.46) 58%, rgba(6, 16, 24, 0.29) 74%, rgba(6, 16, 24, 0.11) 88%, rgba(6, 16, 24, 0) 100%); }
+
+/* The compass, one flat band at the upper edge: the line, and under it a single row with the points and, in the middle, the degrees. Everything in it hangs from the middle of its line. */
+.compass { left: 50%; top: 3.4rem; width: 0; height: 0; }
+/* Its ground comes down from the upper edge of the picture, over its whole width. */
+.compass .dusk { left: -50vw; top: -3.4rem; width: 100vw; height: 20rem; background-image: linear-gradient(180deg, rgba(6, 16, 24, 0.70) 0%, rgba(6, 16, 24, 0.63) 18%, rgba(6, 16, 24, 0.50) 36%, rgba(6, 16, 24, 0.31) 55%, rgba(6, 16, 24, 0.13) 74%, rgba(6, 16, 24, 0.03) 90%, rgba(6, 16, 24, 0) 100%); }
+.compass .line { left: -38rem; top: -0.13rem; width: 76rem; height: 0.26rem; background-image: linear-gradient(90deg, rgba(246, 239, 221, 0) 0%, rgba(246, 239, 221, 1) 22%, rgba(246, 239, 221, 1) 78%, rgba(246, 239, 221, 0) 100%); }
+.compass .tick { left: -0.15rem; top: 0.4rem; width: 0.3rem; height: 0.7rem; border-radius: 0.12rem; background: #f6efdd; transform-origin: 50% 0; }
+.compass .tick.long { height: 1.2rem; width: 0.34rem; left: -0.17rem; }
+.compass .name { left: -5rem; top: 1.9rem; width: 10rem; text-align: center; font-size: 2.6rem; line-height: 3.8rem; letter-spacing: 0.04em; }
+.compass .name.main { font-size: 3.1rem; }
+.compass .mark { left: -1.3rem; top: -2.3rem; width: 2.6rem; height: 1.88rem; }
+.compass .goal { left: -1.5rem; top: -1.5rem; width: 3rem; height: 3rem; }
+.compass .heading { left: -9rem; top: 1.9rem; width: 18rem; height: 3.8rem; font-size: 3.4rem; line-height: 3.8rem; }
+.compass .heading div { top: 0; width: 2.4rem; text-align: center; }
+
+/* The chart: 300 units in 33rem (hud.ts, CHART). Its disc is a little darker than the ground round it, which reaches far out and thins away. */
+.map { right: 6.4rem; bottom: 6.4rem; width: 33rem; height: 33rem; }
+.map svg { left: 0; top: 0; width: 33rem; height: 33rem; }
+.map .glass { left: -6rem; top: -6rem; width: 45rem; height: 45rem; background-image: radial-gradient(closest-side, rgba(6, 16, 24, 0.64) 0%, rgba(6, 16, 24, 0.64) 70%, rgba(6, 16, 24, 0.46) 75%, rgba(6, 16, 24, 0.24) 83%, rgba(6, 16, 24, 0.08) 92%, rgba(6, 16, 24, 0) 100%); }
+.map .dot { left: -0.25rem; top: -0.25rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #fffaf0; }
+.map .dash { left: -0.36rem; top: -0.16rem; width: 0.72rem; height: 0.32rem; border-radius: 0.14rem; background: #ffbf6b; }
+.map svg.goal { left: -1.8rem; top: -1.8rem; width: 3.6rem; height: 3.6rem; }
+.map svg.ship { left: -2.4rem; top: -2.4rem; width: 4.8rem; height: 4.8rem; }
+.map .north { left: 14.5rem; top: 1.5rem; width: 4rem; text-align: center; font-size: 2.2rem; line-height: 2.8rem; }
+
+/* How fast she is, and who steers. */
+.speed { left: 8.4rem; bottom: 13.8rem; width: 30rem; height: 6rem; }
+.speed svg { left: -0.3rem; top: 0; width: 5.4rem; height: 5.8rem; }
+.speed .dusk { left: -13rem; top: -9rem; width: 50rem; height: 31rem; opacity: 0.74; }
+.speed .says { left: 6.4rem; top: 0; width: 24rem; line-height: 6rem; white-space: nowrap; }
+.speed .knots { font-size: 5.4rem; }
+.speed .unit { font-size: 2.8rem; margin-left: 0.9rem; }
+.keys { left: 8.4rem; bottom: 6.4rem; width: 26rem; height: 5.2rem; }
+.keys .key { top: 0; width: 5.2rem; height: 5.2rem; }
+.keys .key div { left: 0; top: 0; width: 5.2rem; height: 5.2rem; box-sizing: border-box; border-radius: 1.1rem; text-align: center; font-family: Roboto, sans-serif; font-weight: 500; font-size: 2.6rem; line-height: 4.7rem; }
+.keys .up { border: 0.22rem solid #f6efdd; background: rgba(6, 16, 24, 0.30); }
+.keys .down { border: 0.22rem solid #f6efdd; background: #f6efdd; color: #06343c; box-shadow: 0 0 1.6rem rgba(255, 191, 107, 0.45); }
+.keys .rail { left: 6.8rem; top: 2.5rem; width: 11.2rem; height: 0.26rem; background: #f6efdd; border-radius: 0.1rem; box-shadow: 0 0 0.5rem rgba(2, 36, 44, 0.6); }
+.keys .middle { left: 12.3rem; top: 1.9rem; width: 0.26rem; height: 1.4rem; background: #f6efdd; }
+.keys .knob { left: 11.5rem; top: 1.7rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #ffbf6b; box-shadow: 0 0 0.7rem rgba(2, 36, 44, 0.7); }
